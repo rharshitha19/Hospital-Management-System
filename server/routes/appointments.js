@@ -18,7 +18,8 @@ router.delete('/:id', auth(['admin']), async (req, res) => {
   res.json({ success: true });
 });
 module.exports = router;*/
-const express = require('express');
+
+/*const express = require('express');
 const router = express.Router();
 const Appointment = require('../models/Appointment');
 
@@ -37,5 +38,44 @@ router.get('/', async (req, res) => {
   res.json(all);
 });
 
+module.exports = router;*/
+
+const express = require('express');
+const router = express.Router();
+const Appointment = require('../models/Appointment');
+
+// Create new appointment
+router.post('/', async (req, res) => {
+  try {
+    const appointment = new Appointment(req.body);
+    await appointment.save();
+    res.status(201).json(appointment);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+// Get all appointments
+router.get('/', async (req, res) => {
+  try {
+    const all = await Appointment.find();
+    res.json(all);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// Delete appointment by ID
+router.delete('/:id', async (req, res) => {
+  try {
+    const deleted = await Appointment.findByIdAndDelete(req.params.id);
+    if (!deleted) return res.status(404).json({ message: 'Appointment not found' });
+    res.json({ message: 'Appointment deleted successfully' });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
+
 

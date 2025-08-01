@@ -14,7 +14,8 @@ router.put('/:id', auth(['admin']), async (req, res) => {
   res.json(await Inventory.findByIdAndUpdate(req.params.id, req.body, { new: true }));
 });
 module.exports = router;*/
-const express = require('express');
+
+/*const express = require('express');
 const router = express.Router();
 const Inventory = require('../models/Inventory');
 
@@ -32,5 +33,38 @@ router.get('/', async (req, res) => {
   res.json(await Inventory.find());
 });
 
+module.exports = router;*/
+
+const express = require('express');
+const router = express.Router();
+const Inventory = require('../models/Inventory');
+
+// Create
+router.post('/', async (req, res) => {
+  try {
+    const rec = new Inventory(req.body);
+    await rec.save();
+    res.status(201).json(rec);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+// Read all
+router.get('/', async (req, res) => {
+  res.json(await Inventory.find());
+});
+
+// Delete
+router.delete('/:id', async (req, res) => {
+  try {
+    await Inventory.findByIdAndDelete(req.params.id);
+    res.json({ success: true });
+  } catch {
+    res.status(500).json({ message: 'Delete failed' });
+  }
+});
+
 module.exports = router;
+
 
